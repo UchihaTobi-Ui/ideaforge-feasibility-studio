@@ -19,9 +19,24 @@ An evidence-backed feasibility analyzer and solution architect for new ventures,
 
 ## Project Structure
 
-- `server.mjs` — HTTP server, session auth (`HttpOnly` HMAC cookies), Google ID token verification, Admin APIs, and analysis endpoints.
-- `lib/store.mjs` — Persistent disk storage (`data/studio-config.json`), `.env` loader, `scrypt` password hashing, and usage logging.
+- `server.mjs` — Local HTTP server serving `public/` and delegating `/api/*` to `lib/app-handler.mjs`.
+- `api/[...path].mjs` & `vercel.json` — Vercel serverless entrypoint & static output configuration (`public/`).
+- `lib/app-handler.mjs` — Shared API router for local Node server and Vercel serverless functions.
+- `lib/store.mjs` — Persistent disk storage locally (`data/studio-config.json`) + environment-variable / `/tmp` support on Vercel.
 - `lib/evidence.mjs` — Live data gatherers for GitHub, OpenAlex, Hacker News, and Wikipedia.
 - `lib/ai.mjs` — Gemini, Groq, and OpenRouter connectors + Empirical Preview fallback.
 - `public/index.html`, `public/styles.css`, `public/app.js` — Role-aware UI, intake wizard, SVG radar/trend charts, exports (Markdown & Print/PDF), AI advisor, Sign-In modal, and Admin Console.
 - `Start-IdeaForge.bat` — One-click Windows launcher.
+
+## Deploy on Vercel
+
+1. Import this GitHub repository into [Vercel](https://vercel.com/new) (Framework Preset: **Other**).
+2. Add these **Environment Variables** in Vercel Project Settings so secrets and admin access persist across serverless cold starts:
+   - `GEMINI_API_KEY` — Your free Google Gemini API key
+   - `DEFAULT_PROVIDER` — `gemini`
+   - `DEFAULT_MODEL` — `gemini-3.5-flash-lite`
+   - `GOOGLE_CLIENT_ID` — Your Google OAuth 2.0 Web Client ID
+   - `ADMIN_EMAILS` — Comma-separated Admin Gmail addresses (e.g., `you@gmail.com`)
+   - `SESSION_SECRET` — A random 32+ character string for signing session cookies
+   - `ADMIN_PASSCODE` — *(Optional)* Admin passcode fallback
+3. After deploying, copy your live `https://<your-app>.vercel.app` URL and add it to **Authorised JavaScript origins** on your OAuth Client in Google Cloud Console so Google Sign-In works on your live URL.
