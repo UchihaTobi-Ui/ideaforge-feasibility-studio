@@ -98,6 +98,15 @@ function scoreColor(score) {
   return 'var(--rose)';
 }
 
+async function readApiJson(res) {
+  const text = await res.text();
+  try {
+    return text ? JSON.parse(text) : {};
+  } catch {
+    return { error: text ? text.slice(0, 200) : `HTTP ${res.status}` };
+  }
+}
+
 /* Initialization */
 async function init() {
   loadTheme();
@@ -122,7 +131,7 @@ function toggleTheme() {
 async function refreshSession() {
   try {
     const res = await fetch('/api/session');
-    const data = await res.json();
+    const data = await readApiJson(res);
     state.session = data;
     applySessionToUI(data);
   } catch (err) {
@@ -267,7 +276,7 @@ async function handleGoogleCredentialResponse(response) {
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ credential: response.credential })
     });
-    const data = await res.json();
+    const data = await readApiJson(res);
     if (!res.ok) throw new Error(data.error || 'Google Sign-In failed');
     state.session = data;
     applySessionToUI(data);
@@ -311,7 +320,7 @@ async function openAdminConsole() {
 
   try {
     const res = await fetch('/api/admin/config');
-    const cfg = await res.json();
+    const cfg = await readApiJson(res);
     if (!res.ok) throw new Error(cfg.error || 'Failed to load admin config');
 
     el('adm-default-provider').value = cfg.defaultProvider || 'gemini';
@@ -379,7 +388,7 @@ async function handleVerifyAdminKey(provider) {
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ provider, apiKey: inputVal })
     });
-    const data = await res.json();
+    const data = await readApiJson(res);
     if (!res.ok) throw new Error(data.error || 'Verification failed');
 
     badge.textContent = `Verified (${data.models.length} models)`;
@@ -422,7 +431,7 @@ async function handleSaveAdminConfig(e) {
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify(payload)
     });
-    const data = await res.json();
+    const data = await readApiJson(res);
     if (!res.ok) throw new Error(data.error || 'Save failed');
 
     state.pendingClearKeys = {};
@@ -453,7 +462,7 @@ function bindEvents() {
   el('btn-admin-console').addEventListener('click', openAdminConsole);
   el('btn-logout').addEventListener('click', async () => {
     const res = await fetch('/api/auth/logout', { method: 'POST' });
-    const data = await res.json();
+    const data = await readApiJson(res);
     state.session = data;
     applySessionToUI(data);
   });
@@ -500,7 +509,7 @@ function bindEvents() {
           email: el('user-login-email').value.trim()
         })
       });
-      const data = await res.json();
+      const data = await readApiJson(res);
       if (!res.ok) throw new Error(data.error || 'User sign-in failed');
       state.session = data;
       applySessionToUI(data);
@@ -528,7 +537,7 @@ function bindEvents() {
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(body)
       });
-      const data = await res.json();
+      const data = await readApiJson(res);
       if (!res.ok) throw new Error(data.error || 'Admin authentication failed');
       state.session = data;
       applySessionToUI(data);
@@ -682,7 +691,7 @@ async function handleAnalyzeSubmit(e) {
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ intake })
     });
-    const data = await res.json();
+    const data = await readApiJson(res);
     if (res.status === 401) {
       openSignInModal('user');
       showAuthError(data.error || 'Sign in required.');
@@ -1012,7 +1021,7 @@ async function handleAdvisorSubmit(e) {
         question
       })
     });
-    const data = await res.json();
+    const data = await readApiJson(res);
     if (!res.ok) throw new Error(data.error || 'Advisor request failed');
 
     state.advisorHistory.push({ role: 'user', text: question }, { role: 'assistant', text: data.answer });
