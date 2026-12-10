@@ -1,0 +1,13 @@
+{
+  "name": "venture-feasibility-studio",
+  "version": "1.0.0",
+  "description": "Evidence-backed feasibility analyzer and solution architect for new ventures, projects, and hackathons using free API keys and real open data.",
+  "type": "module",
+  "main": "server.mjs",
+  "scripts": {
+    "start": "node server.mjs"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  }
+}

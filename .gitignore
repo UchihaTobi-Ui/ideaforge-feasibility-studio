@@ -1,0 +1,4 @@
+# Secrets and runtime state
+.env
+data/
+node_modules/

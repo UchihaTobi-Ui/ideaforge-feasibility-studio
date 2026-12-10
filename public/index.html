@@ -1,0 +1,671 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>IdeaForge — Venture, Project &amp; Hackathon Feasibility Studio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div id="file-protocol-warning" style="display:none;background:#7f1d1d;color:#fef2f2;padding:14px 20px;font-family:system-ui,sans-serif;border-bottom:2px solid #f87171;">
+    <strong>IdeaForge must be opened through its local server, not as a raw file:// page.</strong>
+    Open <a href="http://localhost:3847" style="color:#93c5fd;font-weight:700;text-decoration:underline;">http://localhost:3847</a> in your browser (or double-click <code>Start-IdeaForge.bat</code> in the project folder).
+  </div>
+  <script>
+    if (window.location.protocol === 'file:') {
+      document.getElementById('file-protocol-warning').style.display = 'block';
+    }
+  </script>
+  <header class="topbar no-print">
+    <div class="topbar-inner">
+      <div class="brand">
+        <div class="brand-icon" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <polygon points="12 2 2 7 12 12 22 7 12 2"></polygon>
+            <polyline points="2 17 12 22 22 17"></polyline>
+            <polyline points="2 12 12 17 22 12"></polyline>
+          </svg>
+        </div>
+        <div>
+          <div class="brand-title">IdeaForge</div>
+          <div class="brand-sub">Feasibility &amp; Solution Studio</div>
+        </div>
+      </div>
+
+      <div class="topbar-actions">
+        <span id="engine-status-pill" class="status-pill status-neutral">Checking engine...</span>
+
+        <button id="btn-admin-console" class="btn btn-secondary btn-sm hidden" type="button">
+          Admin Console
+        </button>
+
+        <button id="btn-history" class="btn btn-ghost btn-sm" type="button">
+          Saved (<span id="history-count">0</span>)
+        </button>
+
+        <button id="btn-theme" class="btn btn-ghost btn-sm" type="button" title="Toggle light/dark theme">
+          Theme
+        </button>
+
+        <div id="auth-user-chip" class="user-chip hidden">
+          <img id="auth-avatar" class="user-avatar hidden" alt="" />
+          <div class="user-meta">
+            <span id="auth-name" class="user-name">User</span>
+            <span id="auth-role-badge" class="pill pill-neutral">User</span>
+          </div>
+          <button id="btn-logout" class="btn btn-ghost btn-sm" type="button">Sign Out</button>
+        </div>
+
+        <button id="btn-open-signin" class="btn btn-primary btn-sm" type="button">
+          Sign In
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Notice banner when first-time admin setup is needed or sign-in is required -->
+  <div id="access-banner" class="access-banner hidden no-print">
+    <div class="access-banner-inner">
+      <span id="access-banner-text"></span>
+      <button id="btn-banner-action" class="btn btn-secondary btn-sm" type="button">Configure</button>
+    </div>
+  </div>
+
+  <main class="workspace">
+    <!-- Intake Panel -->
+    <section id="intake-section" class="panel intake-panel no-print">
+      <div class="panel-header">
+        <div>
+          <h1>Define Your Idea &amp; Constraints</h1>
+          <p class="muted">We combine live GitHub, OpenAlex research, and Hacker News data with our AI feasibility engine to evaluate your idea and architect a practical solution.</p>
+        </div>
+        <div class="preset-row">
+          <span class="muted small-label">Try a sample:</span>
+          <button class="chip-btn" data-preset="venture" type="button">Venture Sample</button>
+          <button class="chip-btn" data-preset="project" type="button">Project Sample</button>
+          <button class="chip-btn" data-preset="hackathon" type="button">Hackathon Sample</button>
+          <button id="btn-clear-form" class="chip-btn chip-danger" type="button">Clear</button>
+        </div>
+      </div>
+
+      <!-- Track Selector -->
+      <div class="track-selector" role="radiogroup" aria-label="Idea Track">
+        <button class="track-card active" data-track="venture" type="button">
+          <span class="track-badge">Startup / Business</span>
+          <strong>New Venture</strong>
+          <span class="track-desc">Market demand, moat, unit economics, GTM &amp; risks</span>
+        </button>
+        <button class="track-card" data-track="project" type="button">
+          <span class="track-badge">Engineering / Capstone</span>
+          <strong>Technical Project</strong>
+          <span class="track-desc">Architecture, build vs. buy, milestones &amp; rigor</span>
+        </button>
+        <button class="track-card" data-track="hackathon" type="button">
+          <span class="track-badge">24–72h Sprint</span>
+          <strong>Hackathon</strong>
+          <span class="track-desc">Ruthless MVP cuts, free APIs, demo wow-factor &amp; pitch</span>
+        </button>
+      </div>
+
+      <form id="intake-form" class="intake-form">
+        <fieldset class="form-group-card">
+          <legend>1. Topic &amp; Core Problem</legend>
+          <div class="grid-2">
+            <div class="field">
+              <label for="field-topic">Topic / Idea Title <span class="req">*</span></label>
+              <input id="field-topic" name="topic" type="text" required placeholder="e.g., Offline-first AI Triage Copilot for Rural Health Clinics" />
+            </div>
+            <div class="field">
+              <label for="field-domain">Domain / Industry</label>
+              <input id="field-domain" name="domain" type="text" placeholder="e.g., HealthTech, FinTech, EdTech, DevTools, AgriTech" />
+            </div>
+          </div>
+
+          <div class="grid-2">
+            <div class="field">
+              <label for="field-pitch">One-Line Pitch</label>
+              <input id="field-pitch" name="pitch" type="text" placeholder="We help [who] solve [what] by [how], unlike [alternative]." />
+            </div>
+            <div class="field">
+              <label for="field-keywords">Data Search Keywords <span class="muted">(optional)</span></label>
+              <input id="field-keywords" name="searchKeywords" type="text" placeholder="Auto-derived if blank, e.g., clinical triage offline LLM" />
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="field-problem">Problem Statement <span class="req">*</span></label>
+            <textarea id="field-problem" name="problem" rows="3" required placeholder="Who experiences this pain? How often? What broken workaround do they use today and what does it cost them?"></textarea>
+          </div>
+        </fieldset>
+
+        <fieldset class="form-group-card">
+          <legend>2. Target Users &amp; Proposed Solution</legend>
+          <div class="grid-2">
+            <div class="field">
+              <label for="field-audience">Target Audience / End Users</label>
+              <input id="field-audience" name="audience" type="text" placeholder="e.g., Community health workers, solo SaaS founders, college students" />
+            </div>
+            <div class="field">
+              <label for="field-geography">Geography / Market Scope</label>
+              <input id="field-geography" name="geography" type="text" placeholder="e.g., India Tier-2/3 cities, Global B2B, Campus-wide" />
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="field-solution">Proposed Solution &amp; Workflow</label>
+            <textarea id="field-solution" name="proposedSolution" rows="3" placeholder="Explain how your solution works end-to-end (input -> processing -> output/value)."></textarea>
+          </div>
+
+          <div class="grid-2">
+            <div class="field">
+              <label for="field-features">Planned Core Features</label>
+              <textarea id="field-features" name="coreFeatures" rows="2" placeholder="List 3–6 features (comma or line separated)"></textarea>
+            </div>
+            <div class="field">
+              <label for="field-diff">Differentiator / Unfair Advantage</label>
+              <textarea id="field-diff" name="differentiator" rows="2" placeholder="Why is this 10x better, faster, cheaper, or harder to copy?"></textarea>
+            </div>
+          </div>
+        </fieldset>
+
+        <fieldset class="form-group-card">
+          <legend>3. Execution Constraints &amp; Success Goal</legend>
+          <div class="grid-3">
+            <div class="field">
+              <label for="field-team">Team Size &amp; Skills</label>
+              <input id="field-team" name="teamSize" type="text" placeholder="e.g., 2 devs, 1 designer" />
+            </div>
+            <div class="field">
+              <label for="field-timeline">Timeline / Deadline</label>
+              <input id="field-timeline" name="timeline" type="text" placeholder="e.g., 36 hours / 8 weeks / 6 months" />
+            </div>
+            <div class="field">
+              <label for="field-budget">Budget Tier</label>
+              <select id="field-budget" name="budget">
+                <option value="$0 (Free tiers / open source only)">$0 (Free tiers / open source only)</option>
+                <option value="< $200 (Bootstrap)">&lt; $200 (Bootstrap)</option>
+                <option value="$500 - $5,000 (Seed / Grant)">$500 - $5,000 (Seed / Grant)</option>
+                <option value="$5,000+ (Funded)">$5,000+ (Funded)</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="grid-2">
+            <div class="field">
+              <label for="field-constraints">Technical / Compliance Constraints</label>
+              <input id="field-constraints" name="techConstraints" type="text" placeholder="e.g., Must run on low-end Android, GDPR/HIPAA, no GPU server" />
+            </div>
+            <div class="field">
+              <label for="field-goal">Primary Goal / Judging Criteria</label>
+              <input id="field-goal" name="successGoal" type="text" placeholder="e.g., Win Hackathon Grand Prize, 50 beta users, $1k MRR" />
+            </div>
+          </div>
+        </fieldset>
+
+        <div class="submit-bar">
+          <div class="submit-note muted" id="submit-mode-note">
+            Live data from GitHub, OpenAlex &amp; Hacker News will be fetched automatically.
+          </div>
+          <button id="btn-analyze" class="btn btn-primary btn-lg" type="submit">
+            Analyze Feasibility &amp; Build Solution
+          </button>
+        </div>
+      </form>
+    </section>
+
+    <!-- Loading Overlay -->
+    <section id="loading-panel" class="panel loading-panel hidden no-print" aria-live="polite">
+      <div class="spinner"></div>
+      <div class="loading-steps">
+        <h3>Running Evidence-Backed Feasibility Engine...</h3>
+        <div id="step-evidence" class="load-step active">1. Querying GitHub, OpenAlex Scholarly Graph, Hacker News &amp; Wikipedia...</div>
+        <div id="step-ai" class="load-step">2. Synthesizing feasibility scores, architecture, scope cuts &amp; roadmap...</div>
+      </div>
+    </section>
+
+    <!-- Error Banner -->
+    <div id="error-banner" class="error-banner hidden no-print" role="alert"></div>
+
+    <!-- Output Dashboard -->
+    <section id="dashboard-section" class="dashboard hidden">
+      <div class="panel hero-panel">
+        <div class="hero-top-actions no-print">
+          <div class="hero-badges">
+            <span id="out-track-badge" class="pill pill-indigo">Venture</span>
+            <span id="out-mode-badge" class="pill pill-emerald">AI-Grounded</span>
+            <span id="out-model-badge" class="pill pill-neutral">Engine</span>
+          </div>
+          <div class="export-actions">
+            <button id="btn-save-history" class="btn btn-secondary btn-sm" type="button">Save Idea</button>
+            <button id="btn-export-md" class="btn btn-secondary btn-sm" type="button">Export Markdown</button>
+            <button id="btn-print" class="btn btn-secondary btn-sm" type="button">Print / PDF</button>
+          </div>
+        </div>
+
+        <div class="hero-grid">
+          <div class="score-gauge-card">
+            <svg id="score-gauge-svg" viewBox="0 0 140 140" class="gauge-svg">
+              <circle cx="70" cy="70" r="58" class="gauge-bg"></circle>
+              <circle id="gauge-progress" cx="70" cy="70" r="58" class="gauge-fill"></circle>
+            </svg>
+            <div class="gauge-center">
+              <div id="out-overall-score" class="gauge-number">--</div>
+              <div class="gauge-label">/ 100</div>
+            </div>
+            <div id="out-verdict" class="verdict-pill">--</div>
+          </div>
+
+          <div class="hero-summary">
+            <h2 id="out-title">Idea Title</h2>
+            <p id="out-summary" class="summary-text"></p>
+            <div class="empirical-strip" id="out-empirical-strip"></div>
+          </div>
+
+          <div class="radar-card">
+            <div class="card-kicker">5-Dimension Feasibility Profile</div>
+            <div id="radar-container" class="radar-container"></div>
+          </div>
+        </div>
+
+        <div id="dimension-cards" class="dimension-grid"></div>
+      </div>
+
+      <div class="tabs-bar no-print" role="tablist">
+        <button class="tab-btn active" data-tab="solution" type="button" role="tab">Solution &amp; Architecture</button>
+        <button class="tab-btn" data-tab="evidence" type="button" role="tab">Live Evidence &amp; Competitors</button>
+        <button class="tab-btn" data-tab="roadmap" type="button" role="tab">Execution Roadmap &amp; Risks</button>
+        <button class="tab-btn" data-tab="pitch" type="button" role="tab">Pitch, Q&amp;A &amp; AI Advisor</button>
+      </div>
+
+      <!-- Tab 1 -->
+      <div id="tab-solution" class="tab-panel active">
+        <div class="grid-2-uneven">
+          <div class="panel">
+            <h3>Core Value Proposition &amp; System Architecture</h3>
+            <div class="callout-box">
+              <div class="card-kicker">Value Proposition</div>
+              <p id="out-value-prop"></p>
+            </div>
+            <div class="arch-block">
+              <div class="card-kicker">Recommended Architecture</div>
+              <p id="out-architecture"></p>
+            </div>
+          </div>
+
+          <div class="panel">
+            <h3>MVP Scope Discipline (Keep vs. Cut)</h3>
+            <div class="scope-group">
+              <h4 class="scope-heading keep">Must Build Now (MVP Core)</h4>
+              <ul id="out-must-build" class="check-list keep-list"></ul>
+            </div>
+            <div class="scope-group">
+              <h4 class="scope-heading cut">Cut or Defer for Later</h4>
+              <ul id="out-cut-defer" class="check-list cut-list"></ul>
+            </div>
+          </div>
+        </div>
+
+        <div class="panel">
+          <h3>Recommended Tech Stack &amp; Free-Tier Tools</h3>
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Layer</th>
+                  <th>Recommended Tool / API</th>
+                  <th>Why It Fits Your Constraints</th>
+                  <th>Est. Cost</th>
+                </tr>
+              </thead>
+              <tbody id="out-tech-stack"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tab 2 -->
+      <div id="tab-evidence" class="tab-panel">
+        <div class="grid-2">
+          <div class="panel">
+            <h3>Verified Empirical Facts <span class="pill pill-emerald">From Live APIs</span></h3>
+            <ul id="out-verified-facts" class="bullet-list"></ul>
+          </div>
+          <div class="panel">
+            <h3>Assumptions You Must Validate <span class="pill pill-amber">Hypotheses</span></h3>
+            <ul id="out-assumptions" class="bullet-list"></ul>
+          </div>
+        </div>
+
+        <div class="panel">
+          <h3>Competitive Landscape &amp; Exploitable Gaps</h3>
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Existing Solution / Repo</th>
+                  <th>Category</th>
+                  <th>Observed Strength</th>
+                  <th>Gap You Can Exploit</th>
+                </tr>
+              </thead>
+              <tbody id="out-competitors"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="grid-2-uneven">
+          <div class="panel">
+            <h3>OpenAlex Scholarly Research Trend (Last 6 Years)</h3>
+            <p class="muted small-label" id="out-trend-caption"></p>
+            <div id="trend-chart-container" class="trend-chart-container"></div>
+          </div>
+          <div class="panel">
+            <h3>Top Cited Papers (OpenAlex)</h3>
+            <div id="out-papers" class="evidence-list"></div>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div class="panel">
+            <h3>Top Open-Source Repositories (GitHub)</h3>
+            <div id="out-repos" class="evidence-list"></div>
+          </div>
+          <div class="panel">
+            <h3>Community &amp; Founder Signals (Hacker News)</h3>
+            <div id="out-hn" class="evidence-list"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tab 3 -->
+      <div id="tab-roadmap" class="tab-panel">
+        <div class="panel">
+          <h3>Execution Roadmap</h3>
+          <div id="out-roadmap" class="timeline"></div>
+        </div>
+
+        <div class="panel">
+          <h3>Risk Register &amp; Concrete Mitigations</h3>
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Risk</th>
+                  <th>Severity</th>
+                  <th>Category</th>
+                  <th>Actionable Mitigation</th>
+                </tr>
+              </thead>
+              <tbody id="out-risks"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tab 4 -->
+      <div id="tab-pitch" class="tab-panel">
+        <div class="grid-2">
+          <div class="panel">
+            <div class="panel-title-row">
+              <h3>Elevator Pitch</h3>
+              <button id="btn-copy-pitch" class="btn btn-ghost btn-sm no-print" type="button">Copy Pitch</button>
+            </div>
+            <blockquote id="out-pitch" class="pitch-quote"></blockquote>
+
+            <h3 class="mt-20">Next 48-Hour Action Plan</h3>
+            <ul id="out-next48" class="check-list keep-list"></ul>
+          </div>
+
+          <div class="panel">
+            <h3>Toughest Judge / Investor Questions</h3>
+            <div id="out-qa" class="qa-list"></div>
+          </div>
+        </div>
+
+        <div class="panel no-print">
+          <h3>Interactive AI Solution Advisor</h3>
+          <p class="muted">Ask follow-up questions tailored to this report (e.g., database schema, pricing tiers, hackathon demo script, or GTM strategy).</p>
+          <div class="quick-prompts">
+            <button class="chip-btn advisor-chip" type="button">Write a 2-minute live demo script for judges</button>
+            <button class="chip-btn advisor-chip" type="button">Design the exact database schema and API endpoints</button>
+            <button class="chip-btn advisor-chip" type="button">Give me a $0 customer acquisition plan for my first 20 users</button>
+            <button class="chip-btn advisor-chip" type="button">How should I cut scope if I only have half the timeline?</button>
+          </div>
+          <div id="advisor-messages" class="advisor-messages"></div>
+          <form id="advisor-form" class="advisor-form">
+            <input id="advisor-input" type="text" placeholder="Ask a follow-up question about feasibility, tech stack, or strategy..." />
+            <button id="btn-advisor-send" class="btn btn-primary" type="submit">Ask Advisor</button>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Sign-In Modal (Google Sign-In + User + Admin) -->
+  <div id="modal-signin" class="modal hidden no-print" role="dialog" aria-modal="true" aria-labelledby="signin-title">
+    <div class="modal-backdrop"></div>
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3 id="signin-title">Sign In to IdeaForge</h3>
+        <button class="btn-icon modal-close" type="button">✕</button>
+      </div>
+      <div class="modal-body">
+        <!-- Google Sign-In Section -->
+        <div id="google-signin-box" class="auth-box">
+          <div class="card-kicker">Google Sign-In</div>
+          <div id="google-btn-render" class="google-btn-wrap"></div>
+          <p id="google-signin-hint" class="muted small-label"></p>
+        </div>
+
+        <div class="auth-tabs">
+          <button class="auth-tab-btn active" data-auth-tab="user" type="button">User Sign-In</button>
+          <button class="auth-tab-btn" data-auth-tab="admin" type="button">Admin Access</button>
+        </div>
+
+        <!-- Standard User Form -->
+        <form id="form-user-login" class="auth-form">
+          <p class="muted small-label">Sign in as a standard User to evaluate ideas using the server's configured AI engine. API keys and admin controls remain hidden.</p>
+          <div class="field">
+            <label for="user-login-name">Your Name <span class="req">*</span></label>
+            <input id="user-login-name" type="text" required placeholder="e.g., Alex Rivera" />
+          </div>
+          <div class="field">
+            <label for="user-login-email">Email <span class="muted">(optional)</span></label>
+            <input id="user-login-email" type="email" placeholder="alex@example.com" />
+          </div>
+          <button class="btn btn-primary" type="submit">Continue as User</button>
+        </form>
+
+        <!-- Admin Setup / Login Form -->
+        <form id="form-admin-auth" class="auth-form hidden">
+          <div id="admin-setup-block" class="hidden">
+            <p class="muted small-label"><strong>First-Time Admin Setup:</strong> Create an Admin passcode to lock API key management and configuration on the server.</p>
+            <div class="field">
+              <label for="admin-setup-passcode">Create Admin Passcode (min 6 chars) <span class="req">*</span></label>
+              <input id="admin-setup-passcode" type="password" minlength="6" placeholder="Choose a strong passcode" />
+            </div>
+            <div class="field">
+              <label for="admin-setup-email">Admin Google Email <span class="muted">(optional — grants Admin role on Google Sign-In)</span></label>
+              <input id="admin-setup-email" type="email" placeholder="you@gmail.com" />
+            </div>
+            <button class="btn btn-primary" type="submit">Initialize Admin Account</button>
+          </div>
+
+          <div id="admin-login-block" class="hidden">
+            <p class="muted small-label">Sign in with your Admin passcode (or use Google Sign-In above with an authorized Admin email).</p>
+            <div class="field">
+              <label for="admin-login-passcode">Admin Passcode <span class="req">*</span></label>
+              <input id="admin-login-passcode" type="password" placeholder="Enter admin passcode" />
+            </div>
+            <button class="btn btn-primary" type="submit">Sign In as Admin</button>
+          </div>
+        </form>
+
+        <div id="auth-error" class="error-banner hidden"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Admin Console Modal (Only accessible when signed in as Admin) -->
+  <div id="modal-admin" class="modal hidden no-print" role="dialog" aria-modal="true" aria-labelledby="admin-title">
+    <div class="modal-backdrop"></div>
+    <div class="modal-card modal-wide">
+      <div class="modal-header">
+        <div>
+          <h3 id="admin-title">Admin Console — Keys, Google Auth &amp; Access Control</h3>
+          <p class="muted small-label">Keys saved here persist on the server across restarts. Standard users never see or access these keys.</p>
+        </div>
+        <button class="btn-icon modal-close" type="button">✕</button>
+      </div>
+
+      <div class="auth-tabs">
+        <button class="admin-tab-btn active" data-admin-tab="keys" type="button">API Keys &amp; AI Engine</button>
+        <button class="admin-tab-btn" data-admin-tab="access" type="button">Google Sign-In &amp; Policies</button>
+        <button class="admin-tab-btn" data-admin-tab="logs" type="button">Usage Log</button>
+      </div>
+
+      <form id="form-admin-config" class="modal-body">
+        <!-- Tab 1: Keys & Engine -->
+        <div id="admin-panel-keys" class="admin-panel active">
+          <div class="grid-2">
+            <div class="field">
+              <label for="adm-default-provider">Active Default Provider (used for all Users)</label>
+              <select id="adm-default-provider">
+                <option value="gemini">Google Gemini (Free Tier)</option>
+                <option value="groq">Groq Cloud (Free Tier)</option>
+                <option value="openrouter">OpenRouter (Free Models)</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="adm-default-model">Active Default Model</label>
+              <select id="adm-default-model">
+                <option value="gemini-3.5-flash-lite">gemini-3.5-flash-lite</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="key-vault-list">
+            <div class="vault-row">
+              <div class="vault-head">
+                <strong>Google Gemini API Key</strong>
+                <span id="adm-status-gemini" class="pill pill-neutral">Not set</span>
+              </div>
+              <div class="key-input-wrap">
+                <input id="adm-key-gemini" type="password" placeholder="Paste new Gemini key to save/update (leave blank to keep existing)" autocomplete="off" />
+                <button class="btn btn-secondary btn-sm btn-verify-adm" data-provider="gemini" type="button">Verify</button>
+                <button class="btn btn-ghost btn-sm btn-clear-adm" data-provider="gemini" type="button">Clear</button>
+              </div>
+              <p class="muted small-label">Free key: <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">aistudio.google.com/apikey</a></p>
+            </div>
+
+            <div class="vault-row">
+              <div class="vault-head">
+                <strong>Groq Cloud API Key</strong>
+                <span id="adm-status-groq" class="pill pill-neutral">Not set</span>
+              </div>
+              <div class="key-input-wrap">
+                <input id="adm-key-groq" type="password" placeholder="Paste new Groq key to save/update (leave blank to keep existing)" autocomplete="off" />
+                <button class="btn btn-secondary btn-sm btn-verify-adm" data-provider="groq" type="button">Verify</button>
+                <button class="btn btn-ghost btn-sm btn-clear-adm" data-provider="groq" type="button">Clear</button>
+              </div>
+              <p class="muted small-label">Free key: <a href="https://console.groq.com/keys" target="_blank" rel="noopener">console.groq.com/keys</a></p>
+            </div>
+
+            <div class="vault-row">
+              <div class="vault-head">
+                <strong>OpenRouter API Key</strong>
+                <span id="adm-status-openrouter" class="pill pill-neutral">Not set</span>
+              </div>
+              <div class="key-input-wrap">
+                <input id="adm-key-openrouter" type="password" placeholder="Paste new OpenRouter key to save/update (leave blank to keep existing)" autocomplete="off" />
+                <button class="btn btn-secondary btn-sm btn-verify-adm" data-provider="openrouter" type="button">Verify</button>
+                <button class="btn btn-ghost btn-sm btn-clear-adm" data-provider="openrouter" type="button">Clear</button>
+              </div>
+              <p class="muted small-label">Free key: <a href="https://openrouter.ai/keys" target="_blank" rel="noopener">openrouter.ai/keys</a></p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tab 2: Google Sign-In & Policies -->
+        <div id="admin-panel-access" class="admin-panel">
+          <div class="vault-row">
+            <h4>Google Sign-In Configuration</h4>
+            <p class="muted small-label">Create an OAuth 2.0 Web Client ID in Google Cloud Console with Authorized JavaScript Origin <code>http://localhost:3847</code>.</p>
+            <div class="field">
+              <label for="adm-google-client-id">Google OAuth Client ID</label>
+              <input id="adm-google-client-id" type="text" placeholder="1234567890-abcdef.apps.googleusercontent.com" />
+            </div>
+            <div class="field">
+              <label for="adm-admin-emails">Admin Google Emails (comma or newline separated)</label>
+              <textarea id="adm-admin-emails" rows="2" placeholder="owner@gmail.com, cofounder@company.com"></textarea>
+            </div>
+          </div>
+
+          <div class="vault-row">
+            <h4>User Access Policies</h4>
+            <label class="toggle-row">
+              <input id="adm-require-login" type="checkbox" />
+              <span>Require users to sign in (Google or User login) before analyzing ideas</span>
+            </label>
+            <label class="toggle-row">
+              <input id="adm-allow-guest" type="checkbox" />
+              <span>Allow guest analyses when sign-in is optional</span>
+            </label>
+          </div>
+
+          <div class="vault-row">
+            <div class="field">
+              <label for="adm-new-passcode">Rotate Admin Passcode <span class="muted">(optional, min 6 chars)</span></label>
+              <input id="adm-new-passcode" type="password" placeholder="Leave blank to keep current passcode" />
+            </div>
+          </div>
+        </div>
+
+        <!-- Tab 3: Usage Log -->
+        <div id="admin-panel-logs" class="admin-panel">
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Time</th>
+                  <th>Actor</th>
+                  <th>Role</th>
+                  <th>Track</th>
+                  <th>Topic</th>
+                  <th>Score</th>
+                </tr>
+              </thead>
+              <tbody id="adm-usage-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div id="admin-save-status" class="muted small-label"></div>
+        <div class="submit-bar">
+          <span class="muted small-label">Saved persistently to server config</span>
+          <button id="btn-save-admin" class="btn btn-primary" type="submit">Save Admin Settings</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Saved History Modal -->
+  <div id="modal-history" class="modal hidden no-print" role="dialog" aria-modal="true" aria-labelledby="history-title">
+    <div class="modal-backdrop"></div>
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3 id="history-title">Saved Feasibility Reports</h3>
+        <button class="btn-icon modal-close" type="button">✕</button>
+      </div>
+      <div class="modal-body">
+        <div id="history-list" class="history-list"></div>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="./app.js"></script>
+</body>
+</html>
