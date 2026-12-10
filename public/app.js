@@ -340,7 +340,7 @@ async function openAdminConsole() {
     el('adm-allow-guest').checked = Boolean(cfg.allowGuestAnalyze);
     el('adm-new-passcode').value = '';
 
-    renderUsageLog(cfg.usageLog || []);
+    renderUsageLog(cfg.usageLog || [], Boolean(cfg.hasDurableLogs), Boolean(cfg.isServerless));
   } catch (err) {
     el('admin-save-status').textContent = `Error: ${err.message}`;
   }
@@ -354,10 +354,20 @@ function populateAdminModels(provider, preferredModel = '') {
   if (preferredModel) select.value = preferredModel;
 }
 
-function renderUsageLog(logs) {
+function renderUsageLog(logs, hasDurableLogs = false, isServerless = false) {
+  const note = el('adm-logs-note');
+  if (note) {
+    if (hasDurableLogs) {
+      note.textContent = 'Durable database logging is active (Upstash Redis). Sign-ins and analyses persist across restarts.';
+    } else if (isServerless) {
+      note.textContent = 'Every Google Sign-In and analysis is logged in Vercel Project -> Logs. This table shows the active serverless instance (add UPSTASH_REDIS_REST_URL & UPSTASH_REDIS_REST_TOKEN for permanent DB history).';
+    } else {
+      note.textContent = 'Showing persistent local sign-in and analysis logs.';
+    }
+  }
   const tbody = el('adm-usage-tbody');
   if (!logs.length) {
-    tbody.innerHTML = '<tr><td colspan="6" class="muted">No analyses logged yet.</td></tr>';
+    tbody.innerHTML = '<tr><td colspan="6" class="muted">No sign-ins or analyses logged yet.</td></tr>';
     return;
   }
   tbody.innerHTML = logs
@@ -365,9 +375,9 @@ function renderUsageLog(logs) {
       (l) => `
       <tr>
         <td class="mono">${escapeHtml((l.at || '').slice(0, 19).replace('T', ' '))}</td>
+        <td><span class="pill ${l.mode === 'auth' ? 'pill-emerald' : 'pill-neutral'}">${escapeHtml(l.event || 'Analyze')}</span></td>
         <td>${escapeHtml(l.actor || 'Guest')}</td>
         <td><span class="pill ${l.role === 'admin' ? 'pill-indigo' : 'pill-neutral'}">${escapeHtml(l.role || 'guest')}</span></td>
-        <td>${escapeHtml(l.track || '')}</td>
         <td>${escapeHtml(l.topic || '')}</td>
         <td class="mono">${l.score !== null && l.score !== undefined ? `${l.score}/100` : '--'}</td>
       </tr>
