@@ -17,57 +17,60 @@ const PROVIDER_DEFAULTS = {
 const PRESETS = {
   venture: {
     track: 'venture',
-    topic: 'Offline-First AI Triage Copilot for Rural Health Clinics',
-    domain: 'HealthTech / Clinical AI',
+    topic: 'Offline-First AI Triage Copilot for Rural PHCs & ASHA Workers',
+    domain: 'HealthTech / Bharat Clinical AI',
     searchKeywords: 'clinical triage rural health offline AI',
-    pitch: 'We help rural community health workers screen patients accurately in <90 seconds using an offline-first voice & symptom copilot.',
-    problem: 'Rural clinics lack doctors and reliable 4G internet; community health workers rely on paper checklists, leading to missed high-risk referrals and 3+ hour patient wait times.',
-    audience: 'Community Health Workers (ASHA / nurse practitioners) in primary health centers',
-    geography: 'India Tier-3 & rural districts',
-    proposedSolution: 'Android app running quantized local speech-to-text + structured clinical decision trees synced over SMS/opportunistic Wi-Fi to district hospitals.',
-    coreFeatures: 'Vernacular voice intake, Red-flag symptom escalation, Offline patient queue, One-tap district hospital referral summary, SMS sync fallback',
-    differentiator: 'Works 100% offline on $90 Android phones with deterministic clinical guardrails rather than unverified LLM chat.',
-    teamSize: '2 full-stack engineers, 1 ML engineer, 1 clinical advisor',
-    timeline: '4 months to pilot',
-    budget: '< $200 (Bootstrap)',
-    techConstraints: 'Low-end Android (3GB RAM), intermittent connectivity, strict clinical safety & patient privacy',
-    successGoal: 'Deploy 5-clinic pilot with <5% missed red-flag rate and 50% faster triage'
+    pitch: 'We help rural ASHA workers and Primary Health Centres screen patients in <90 seconds using an offline-first vernacular voice & symptom copilot.',
+    problem: 'Rural PHCs face acute doctor shortages and patchy 4G connectivity; ASHA workers rely on paper registers, causing delayed high-risk referrals and 3+ hour outpatient queues.',
+    audience: 'ASHA workers, ANMs, and Primary Health Centre staff across India',
+    marketFocus: 'India — Tier-2/3 & Rural Bharat (Vernacular / Mobile-First)',
+    geography: 'Tier-3 districts (UP, Bihar, Odisha, Rajasthan)',
+    proposedSolution: 'Android app running quantized local speech-to-text + Bhashini translation + structured clinical decision trees synced via SMS/opportunistic Wi-Fi to ABDM-linked district hospitals.',
+    coreFeatures: 'Indic voice intake (Hindi/Marathi/Odia), Red-flag symptom escalation, Offline patient queue, ABDM-ready referral slip, SMS sync fallback',
+    differentiator: 'Works 100% offline on ₹7,000 Android phones with deterministic clinical guardrails rather than unverified LLM chat.',
+    teamSize: '2 full-stack engineers, 1 ML engineer, 1 MBBS clinical advisor',
+    timeline: '4 months to 5-PHC pilot',
+    budget: '< ₹15,000 (Student / Bootstrap)',
+    techConstraints: '3GB RAM Android devices, intermittent 4G, DPDP Act 2023 & ABDM clinical safety',
+    successGoal: 'Deploy 5-PHC district pilot and apply for DST NIDHI-PRAYAS / SISFS grant'
   },
   project: {
     track: 'project',
-    topic: 'Campus Smart EV Charging Load Balancer & Slot Scheduler',
-    domain: 'CleanTech / Energy Systems',
-    searchKeywords: 'EV charging scheduling load balancing smart grid',
-    pitch: 'Dynamic reservation and transformer-safe load scheduling for university and workplace EV chargers without upgrading electrical panels.',
-    problem: 'Campus EV chargers suffer from peak-hour grid overload, charger hogging after 100% charge, and zero visibility into charger availability.',
-    audience: 'University fleet managers, students, and faculty EV drivers',
-    geography: 'University campus / mid-size office parks',
-    proposedSolution: 'OCPP-compatible backend controller + mobile web app that forecasts departure times, throttles charger amps dynamically within transformer limits, and sends idle alerts.',
-    coreFeatures: 'Live charger map, Departure-time smart scheduling, Dynamic OCPP power throttling, Idle penalty notifications, Energy usage analytics dashboard',
-    differentiator: 'Hardware-agnostic OCPP 1.6J software layer avoiding costly $30k+ electrical panel upgrades.',
-    teamSize: '3 senior CS/EE students',
+    topic: 'Mandi & Cold-Chain Spoilage + e-NAM Price Copilot for FPOs',
+    domain: 'AgriTech / Supply Chain',
+    searchKeywords: 'agricultural cold chain monitoring crop price prediction',
+    pitch: 'Low-cost IoT + WhatsApp decision assistant helping Indian Farmer Producer Organizations cut post-harvest spoilage and pick the best mandi via e-NAM price trends.',
+    problem: 'Smallholder FPOs lose 18–25% of perishable produce in transit/storage and sell below fair value due to fragmented mandi price visibility.',
+    audience: 'Farmer Producer Organizations (FPOs), cold storage operators, and mandi aggregators',
+    marketFocus: 'India — Tier-2/3 & Rural Bharat (Vernacular / Mobile-First)',
+    geography: 'Maharashtra, MP & Punjab agricultural belts',
+    proposedSolution: 'ESP32 temperature/humidity telemetry + e-NAM mandi price scraper feeding a lightweight spoilage-risk engine that sends Hindi/Marathi WhatsApp & IVR alerts.',
+    coreFeatures: 'Cold-room threshold alerts on WhatsApp, Nearby mandi price comparison, Spoilage countdown score, FPO batch ledger, Regional language voice summary',
+    differentiator: 'Zero-app WhatsApp/IVR delivery for farmers paired with sub-₹1,500 DIY sensor nodes.',
+    teamSize: '3 final-year B.Tech (CSE + ECE) students',
     timeline: '10 weeks (Capstone)',
-    budget: '$0 (Free tiers / open source only)',
-    techConstraints: 'Must simulate OCPP chargers if physical hardware access is limited; zero paid cloud spend',
-    successGoal: 'Demonstrate 30% peak load reduction in simulation and pass capstone evaluation'
+    budget: '₹0 (Free tiers / open source only)',
+    techConstraints: 'Simulates ESP32 MQTT stream if field hardware limited; zero recurring cloud spend',
+    successGoal: 'Demonstrate 25% spoilage alert lead-time improvement in capstone evaluation'
   },
   hackathon: {
     track: 'hackathon',
-    topic: 'SignBridge: Real-Time Sign Language to Voice & Caption Copilot',
-    domain: 'Accessibility / Computer Vision',
-    searchKeywords: 'sign language recognition MediaPipe real time',
-    pitch: 'Browser-based zero-hardware translator turning sign language gestures into natural spoken audio during live video calls.',
-    problem: 'Deaf and hard-of-hearing participants face friction in spontaneous video calls and interviews when human interpreters are unavailable or expensive.',
-    audience: 'Deaf/HoH job seekers, students, and remote teams',
-    geography: 'Global (Web / Chrome)',
-    proposedSolution: 'MediaPipe hand/pose landmark extraction in-browser paired with a lightweight sequence classifier and Web Speech API / low-latency LLM gloss-to-sentence smoothing.',
-    coreFeatures: 'Live webcam landmark overlay, Real-time gesture-to-sentence smoothing, Text-to-speech output, Custom phrase shortcut deck, Live transcript export',
-    differentiator: 'Runs directly in browser via WebAssembly/MediaPipe with zero install and sub-300ms latency.',
-    teamSize: '2 frontend/ML hackers, 1 UI designer',
-    timeline: '36 hours',
-    budget: '$0 (Free tiers / open source only)',
-    techConstraints: 'Must work reliably on laptop webcam during live 3-minute stage demo with noisy lighting',
-    successGoal: 'Win Best Accessibility / AI Hack with an unmistakable live on-stage demo'
+    topic: 'JanSetu: Bhashini Voice Copilot for Govt Schemes & Citizen Legal Aid',
+    domain: 'GovTech / Social Impact (SIH)',
+    searchKeywords: 'multilingual voice assistant government schemes NLP',
+    pitch: 'Voice-first vernacular copilot using Bhashini and DigiLocker eligibility rules so citizens discover welfare schemes and draft grievances in 22 Indian languages.',
+    problem: 'Millions of eligible citizens miss central/state welfare schemes (PM-KISAN, Ayushman Bharat, state scholarships) because portals are English-heavy and form rules are complex.',
+    audience: 'Rural/semi-urban citizens, CSC (Common Service Centre) operators, and students',
+    marketFocus: 'India — Smart India Hackathon (SIH) / Campus',
+    geography: 'Pan-India (22 Scheduled Languages)',
+    proposedSolution: 'Browser/PWA voice interface routing Indic speech through Bhashini ASR/TTS + deterministic eligibility tree + RAG over official scheme PDFs, outputting pre-filled checklists.',
+    coreFeatures: 'Live Indic voice Q&A, Eligibility verifier (income/caste/state), Step-by-step DigiLocker document checklist, Grievance letter generator, Audio playback',
+    differentiator: 'Zero typing required—works via 20-second voice query with verifiable source citations from official scheme PDFs.',
+    teamSize: '4 B.Tech hackers (2 full-stack, 1 AI/ML, 1 UI/pitch)',
+    timeline: '36 hours (Smart India Hackathon)',
+    budget: '₹0 (Free tiers / open source only)',
+    techConstraints: 'Must run reliably during live 3-minute SIH jury demo with fallback if external TTS lags',
+    successGoal: 'Win Smart India Hackathon (SIH) Grand Finale in GovTech / Public Service track'
   }
 };
 
@@ -618,14 +621,14 @@ function selectTrack(track) {
   const timelineInput = el('field-timeline');
   const goalInput = el('field-goal');
   if (track === 'hackathon') {
-    timelineInput.placeholder = 'e.g., 24 hours, 36 hours, 48 hours';
-    goalInput.placeholder = 'e.g., Win Grand Prize / Best AI Hack track';
+    timelineInput.placeholder = 'e.g., 24 hours, 36 hours (SIH), 48 hours';
+    goalInput.placeholder = 'e.g., Win Smart India Hackathon (SIH) / Best AI Hack';
   } else if (track === 'project') {
-    timelineInput.placeholder = 'e.g., 6 weeks, 1 semester';
+    timelineInput.placeholder = 'e.g., 6 weeks, 1 semester (B.Tech Capstone)';
     goalInput.placeholder = 'e.g., Working prototype + benchmark report';
   } else {
     timelineInput.placeholder = 'e.g., 3 months to MVP, 6 months to launch';
-    goalInput.placeholder = 'e.g., 50 paying customers / $5k MRR / Seed readiness';
+    goalInput.placeholder = 'e.g., 100 paying users / ₹1L MRR / SISFS grant';
   }
 }
 
@@ -639,6 +642,7 @@ function loadPreset(name) {
   el('field-pitch').value = p.pitch;
   el('field-problem').value = p.problem;
   el('field-audience').value = p.audience;
+  if (p.marketFocus) el('field-market-focus').value = p.marketFocus;
   el('field-geography').value = p.geography;
   el('field-solution').value = p.proposedSolution;
   el('field-features').value = p.coreFeatures;

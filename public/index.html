@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>IdeaForge — Venture, Project &amp; Hackathon Feasibility Studio</title>
+  <title>IdeaForge India — Venture, Project &amp; Hackathon Feasibility Studio</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
@@ -30,8 +30,8 @@
           </svg>
         </div>
         <div>
-          <div class="brand-title">IdeaForge</div>
-          <div class="brand-sub">Feasibility &amp; Solution Studio</div>
+          <div class="brand-title">IdeaForge <span class="india-badge">India Edition</span></div>
+          <div class="brand-sub">Feasibility &amp; Solution Studio · DPI, ₹ INR &amp; SIH Ready</div>
         </div>
       </div>
 
@@ -80,13 +80,13 @@
       <div class="panel-header">
         <div>
           <h1>Define Your Idea &amp; Constraints</h1>
-          <p class="muted">We combine live GitHub, OpenAlex research, and Hacker News data with our AI feasibility engine to evaluate your idea and architect a practical solution.</p>
+          <p class="muted">Built for Indian founders, engineering capstones, and Smart India Hackathon (SIH) teams — combining live GitHub, OpenAlex &amp; Hacker News data with India Stack (UPI, ONDC, Bhashini, DigiLocker), DPDP Act, and ₹ INR economics.</p>
         </div>
         <div class="preset-row">
-          <span class="muted small-label">Try a sample:</span>
-          <button class="chip-btn" data-preset="venture" type="button">Venture Sample</button>
-          <button class="chip-btn" data-preset="project" type="button">Project Sample</button>
-          <button class="chip-btn" data-preset="hackathon" type="button">Hackathon Sample</button>
+          <span class="muted small-label">India samples:</span>
+          <button class="chip-btn" data-preset="venture" type="button">Bharat Venture</button>
+          <button class="chip-btn" data-preset="project" type="button">AgriTech Project</button>
+          <button class="chip-btn" data-preset="hackathon" type="button">SIH Hackathon</button>
           <button id="btn-clear-form" class="chip-btn chip-danger" type="button">Clear</button>
         </div>
       </div>
@@ -143,14 +143,24 @@
 
         <fieldset class="form-group-card">
           <legend>2. Target Users &amp; Proposed Solution</legend>
-          <div class="grid-2">
+          <div class="grid-3">
             <div class="field">
               <label for="field-audience">Target Audience / End Users</label>
-              <input id="field-audience" name="audience" type="text" placeholder="e.g., Community health workers, solo SaaS founders, college students" />
+              <input id="field-audience" name="audience" type="text" placeholder="e.g., Kirana owners, ASHA workers, MSMEs, college students" />
             </div>
             <div class="field">
-              <label for="field-geography">Geography / Market Scope</label>
-              <input id="field-geography" name="geography" type="text" placeholder="e.g., India Tier-2/3 cities, Global B2B, Campus-wide" />
+              <label for="field-market-focus">Market &amp; Ecosystem Focus</label>
+              <select id="field-market-focus" name="marketFocus">
+                <option value="India — Pan-India (Metros + Tier-2/3 Bharat)">India — Pan-India (Metros + Tier-2/3)</option>
+                <option value="India — Tier-2/3 & Rural Bharat (Vernacular / Mobile-First)">India — Tier-2/3 &amp; Rural Bharat</option>
+                <option value="India — Metro B2B / Enterprise">India — Metro B2B / Enterprise</option>
+                <option value="India — Smart India Hackathon (SIH) / Campus">India — SIH / National Hackathon</option>
+                <option value="Global SaaS (Built from India)">Global SaaS (Built from India)</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="field-geography">Specific Cities / States <span class="muted">(optional)</span></label>
+              <input id="field-geography" name="geography" type="text" placeholder="e.g., Bengaluru, Tier-2 UP/Bihar, Pan-India" />
             </div>
           </div>
 
@@ -183,12 +193,12 @@
               <input id="field-timeline" name="timeline" type="text" placeholder="e.g., 36 hours / 8 weeks / 6 months" />
             </div>
             <div class="field">
-              <label for="field-budget">Budget Tier</label>
+              <label for="field-budget">Budget Tier (INR)</label>
               <select id="field-budget" name="budget">
-                <option value="$0 (Free tiers / open source only)">$0 (Free tiers / open source only)</option>
-                <option value="< $200 (Bootstrap)">&lt; $200 (Bootstrap)</option>
-                <option value="$500 - $5,000 (Seed / Grant)">$500 - $5,000 (Seed / Grant)</option>
-                <option value="$5,000+ (Funded)">$5,000+ (Funded)</option>
+                <option value="₹0 (Free tiers / open source only)">₹0 (Free tiers / open source only)</option>
+                <option value="< ₹15,000 (Student / Bootstrap)">&lt; ₹15,000 (Student / Bootstrap)</option>
+                <option value="₹50,000 - ₹5,00,000 (NIDHI / SISFS / Seed)">₹50,000 – ₹5,00,000 (NIDHI / SISFS / Seed)</option>
+                <option value="₹5,00,000+ (Angel / Funded)">₹5,00,000+ (Angel / Funded)</option>
               </select>
             </div>
           </div>
@@ -196,11 +206,11 @@
           <div class="grid-2">
             <div class="field">
               <label for="field-constraints">Technical / Compliance Constraints</label>
-              <input id="field-constraints" name="techConstraints" type="text" placeholder="e.g., Must run on low-end Android, GDPR/HIPAA, no GPU server" />
+              <input id="field-constraints" name="techConstraints" type="text" placeholder="e.g., Low-RAM Android, DPDP Act 2023, UPI/RBI norms, Bhashini voice" />
             </div>
             <div class="field">
               <label for="field-goal">Primary Goal / Judging Criteria</label>
-              <input id="field-goal" name="successGoal" type="text" placeholder="e.g., Win Hackathon Grand Prize, 50 beta users, $1k MRR" />
+              <input id="field-goal" name="successGoal" type="text" placeholder="e.g., Win SIH Grand Finale, 100 beta users, ₹1L MRR" />
             </div>
           </div>
         </fieldset>
@@ -429,10 +439,10 @@
           <h3>Interactive AI Solution Advisor</h3>
           <p class="muted">Ask follow-up questions tailored to this report (e.g., database schema, pricing tiers, hackathon demo script, or GTM strategy).</p>
           <div class="quick-prompts">
-            <button class="chip-btn advisor-chip" type="button">Write a 2-minute live demo script for judges</button>
-            <button class="chip-btn advisor-chip" type="button">Design the exact database schema and API endpoints</button>
-            <button class="chip-btn advisor-chip" type="button">Give me a $0 customer acquisition plan for my first 20 users</button>
-            <button class="chip-btn advisor-chip" type="button">How should I cut scope if I only have half the timeline?</button>
+            <button class="chip-btn advisor-chip" type="button">Evaluate India Stack / DPI fit (UPI, DigiLocker, ONDC, Bhashini) &amp; DPDP Act 2023</button>
+            <button class="chip-btn advisor-chip" type="button">Design INR (₹) pricing &amp; GTM for Indian willingness to pay</button>
+            <button class="chip-btn advisor-chip" type="button">Write a 3-minute Smart India Hackathon (SIH) jury pitch &amp; demo script</button>
+            <button class="chip-btn advisor-chip" type="button">Give me a ₹0 WhatsApp/campus acquisition plan for my first 50 Indian users</button>
           </div>
           <div id="advisor-messages" class="advisor-messages"></div>
           <form id="advisor-form" class="advisor-form">

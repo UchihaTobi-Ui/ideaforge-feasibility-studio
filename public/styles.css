@@ -127,6 +127,24 @@ a:hover {
   font-weight: 800;
   font-size: 1.05rem;
   letter-spacing: -0.02em;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.india-badge {
+  font-size: 0.68rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  padding: 2px 7px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, rgba(255, 153, 51, 0.2), rgba(19, 136, 8, 0.22));
+  border: 1px solid rgba(255, 153, 51, 0.45);
+  color: #fdba74;
+}
+[data-theme="light"] .india-badge {
+  color: #c2410c;
 }
 
 .brand-sub {
